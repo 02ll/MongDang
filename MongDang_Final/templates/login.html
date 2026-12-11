@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몽당 · 로그인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  /* 비밀번호 화면: 몽당 첫 화면과 같은 색 */
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#F5F3FF;
+         font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:#1E1B3A; }
+  form { box-sizing:border-box; width:min(360px, calc(100% - 40px)); background:#fff; padding:34px 28px; border-radius:26px;
+         box-shadow:0 14px 36px rgba(124,92,255,.15); text-align:center; }
+  .logo { font-size:34px; font-weight:800; background:linear-gradient(135deg,#7C5CFF,#FF6FAE);
+          -webkit-background-clip:text; background-clip:text; color:transparent; }
+  p { color:#6B6890; margin:6px 0 22px; }
+  input { box-sizing:border-box; width:100%; padding:14px 16px; border:1.5px solid #E2DCFF; border-radius:14px; font-size:16px; outline:none; }
+  input:focus { border-color:#7C5CFF; }
+  button { margin-top:14px; width:100%; padding:14px; border:0; border-radius:14px; font-size:16px; font-weight:700; color:#fff;
+           background:linear-gradient(135deg,#7C5CFF,#FF6FAE); }
+  .err { color:#E5484D; font-size:14px; margin-top:12px; }
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <div class="logo">몽당</div>
+  <p>비밀번호를 입력해 주세요</p>
+  <input type="password" name="password" autocomplete="current-password" autofocus required>
+  <button type="submit">들어가기</button>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+</form>
+</body>
+</html>

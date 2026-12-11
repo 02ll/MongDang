@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몽당</title>
+<script>
+MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <div class="logo">몽당</div>
+    <div class="tabs">
+      <button class="tab on" data-tab="home">분석하기</button>
+      <button class="tab" data-tab="trace">내 흔적</button>
+    </div>
+  </div>
+
+  <!-- 분석하기 -->
+  <section id="home">
+    <div id="upload">
+      <div class="hero">
+        <h1>완벽한 답보다,<br><em>남겨진 흔적</em>을</h1>
+        <p>내 풀이를 읽고, 어디서 막혔는지 짚어줘요</p>
+      </div>
+      <div class="mode">
+        <label class="switch"><input type="checkbox" id="single"><span class="knob"></span>문제와 풀이가 한 장에 있어요</label>
+      </div>
+      <div class="drops">
+        <label class="drop" id="dz-problem"><input type="file" accept="image/*"></label>
+        <label class="drop sol" id="dz-solution"><input type="file" accept="image/*"></label>
+      </div>
+      <div class="go-area">
+        <button class="go" id="go" disabled>분석 시작하기</button>
+        <div class="tip pc">사진을 복사했다면 <kbd>Ctrl</kbd> + <kbd>V</kbd> 로 바로 붙여넣을 수도 있어요</div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spin"></div>
+      <h2 id="lt">풀이를 읽는 중...</h2>
+      <p id="lp">잠시만 기다려 주세요 (보통 10~40초)</p>
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+
+    <div id="result" class="hidden"></div>
+  </section>
+
+  <!-- 내 흔적 / 실수 노트 -->
+  <section id="trace" class="hidden"></section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjs@12.4.2/lib/browser/math.js"></script>
+<script src="/static/figure.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
